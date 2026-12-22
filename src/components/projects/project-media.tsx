@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import type { ProjectMedia } from "@/lib/types";
 
-type MediaMode = "preview" | "gallery" | "fullscreen";
+type MediaMode = "gallery" | "fullscreen";
 
 export function ProjectMediaDisplay({
   media,
@@ -13,21 +13,17 @@ export function ProjectMediaDisplay({
   projectTitle: string;
   mode: MediaMode;
 }) {
-  const sizes = mode === "fullscreen" ? "100vw" : mode === "gallery" ? "(max-width: 1280px) 100vw, 62vw" : "(max-width: 768px) 100vw, 58vw";
+  const sizes = mode === "fullscreen" ? "100vw" : "(max-width: 1280px) 100vw, 62vw";
 
   if (media.type === "image") {
     return <Image src={media.src} alt={media.alt ?? projectTitle} fill sizes={sizes} className="object-contain" />;
-  }
-
-  if (mode === "preview" && media.poster) {
-    return <Image src={media.poster} alt={media.alt ?? projectTitle} fill sizes={sizes} className="object-contain" />;
   }
 
   return (
     <video
       src={media.src}
       poster={media.poster}
-      controls={mode !== "preview"}
+      controls
       autoPlay={mode === "fullscreen"}
       playsInline
       preload="metadata"

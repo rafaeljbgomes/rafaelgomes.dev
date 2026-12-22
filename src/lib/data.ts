@@ -164,7 +164,19 @@ export const projects: Project[] = [
       },
     ],
     githubUrl: "https://github.com/rafaeljbgomes/ClinicFlow",
-    accent: "01",
+    featured: true,
+    card: {
+      title: "ClinicFlow",
+      context: "2026, in progress",
+      lead: "A platform prototype for therapy practices. I designed and built five Spring Boot services, each with its own database, that talk through RabbitMQ events.",
+      stack: "Java, Spring Boot, PostgreSQL, RabbitMQ, Next.js and Kubernetes. The screen shows synthetic data.",
+      image: {
+        src: "/projects/ClinicFlow/Today.png",
+        alt: "ClinicFlow’s Today screen with upcoming sessions, follow-ups and messages.",
+        width: 1332,
+        height: 777,
+      },
+    },
   },
   {
     id: "wasm-sandbox",
@@ -210,7 +222,30 @@ export const projects: Project[] = [
       },
     ],
     githubUrl: "https://github.com/rafaeljbgomes/webpack-wasm-sandbox-plugin",
-    accent: "02",
+    featured: true,
+    card: {
+      title: "WebAssembly npm sandbox",
+      context: "Master’s dissertation, 2025–2026",
+      lead: "A Webpack plugin that runs selected npm packages inside a WebAssembly sandbox, to limit what a compromised package can reach.",
+      stack: "TypeScript, Webpack, WebAssembly and QuickJS.",
+      // Values shown by the project's own demo (demo.mp4), native run and isolated run.
+      proof: [
+        {
+          label: "Without the plugin",
+          call: "localStorage.getItem",
+          key: "__security_image_attack__",
+          value: "\"written-by-image-js\"",
+          explanation: "The patched package wrote to the page’s storage.",
+        },
+        {
+          label: "With the plugin",
+          call: "localStorage.getItem",
+          key: "__security_image_attack__",
+          value: "null",
+          explanation: "The same write was blocked.",
+        },
+      ],
+    },
   },
   {
     id: "microservices-reengineering",
@@ -250,7 +285,11 @@ export const projects: Project[] = [
         alt: "Deployment view for the microservices reengineering platform.",
       },
     ],
-    accent: "03",
+    card: {
+      title: "Microservices Reengineering",
+      lead: "A monolith split into services with explicit boundaries and automated delivery.",
+      stack: "Java, Spring Boot, RabbitMQ, Docker Swarm.",
+    },
   },
   {
     id: "diabetes-literacy-assistant",
@@ -280,7 +319,11 @@ export const projects: Project[] = [
         alt: "Demonstration of the Diabetes Literacy Assistant.",
       },
     ],
-    accent: "04",
+    card: {
+      title: "Diabetes Literacy Assistant",
+      lead: "Backend, sign-in and automated checks for a patient-facing platform.",
+      stack: "Django REST, React, PostgreSQL.",
+    },
   },
   {
     id: "mas-manager",
@@ -320,7 +363,11 @@ export const projects: Project[] = [
         alt: "Domain model for the MAS Manager research prototype.",
       },
     ],
-    accent: "05",
+    card: {
+      title: "MAS Manager",
+      lead: "A research prototype at GECAD for monitoring multi-agent systems across frameworks.",
+      stack: "Python, Java, Vue.js.",
+    },
   },
 ];
 

@@ -19,6 +19,23 @@ export interface ProjectMedia {
   caption?: string;
 }
 
+export interface ProjectProof {
+  label: string;
+  call: string;
+  key: string;
+  value: string;
+  explanation: string;
+}
+
+export interface ProjectCardContent {
+  title: string;
+  lead: string;
+  stack: string;
+  context?: string;
+  image?: { src: string; alt: string; width: number; height: number };
+  proof?: ProjectProof[];
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -34,7 +51,8 @@ export interface Project {
   outcome: string;
   media: ProjectMedia[];
   githubUrl?: string;
-  accent: string;
+  featured?: boolean;
+  card: ProjectCardContent;
 }
 
 export interface Experience {
