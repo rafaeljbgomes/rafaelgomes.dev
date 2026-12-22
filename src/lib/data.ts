@@ -56,7 +56,7 @@ export const projects: Project[] = [
         alt: "ClinicFlow clinical case screen.",
         caption: "A clinical case, with the care plan and session records.",
         width: 1337,
-        height: 781,
+        height: 777,
       },
       {
         kind: "diagram",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       image: {
         src: "/projects/ClinicFlow/Today.png",
         alt: "ClinicFlow’s Today screen with upcoming sessions, follow-ups and messages.",
-        width: 1332,
+        width: 1337,
         height: 777,
       },
     },
