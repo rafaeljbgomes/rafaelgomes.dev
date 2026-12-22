@@ -344,7 +344,7 @@ export const experiences: Experience[] = [
     id: "nei-isep",
     role: "Technical Events & Community Collaborator",
     company: "NEI-ISEP",
-    period: "Oct 2021 - Present",
+    period: "Oct 2023 - Jun 2025",
     location: "Porto, Portugal",
     description:
       "Supported the ISEP informatics-engineering community through technical events, student outreach, and peer collaboration.",
@@ -379,8 +379,8 @@ export const education: Education[] = [
 ];
 
 export const contactInfo: ContactInfo = {
-  email: "rafaelgomes1973@gmail.com",
+  email: "rafaeljbgomes@gmail.com",
   location: "Arouca / Porto, Portugal",
-  linkedin: "https://linkedin.com/in/rafael-gomes-42316928b",
+  linkedin: "https://linkedin.com/in/rafaeljbgomes",
   github: "https://github.com/rafaeljbgomes",
 };
