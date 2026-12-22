@@ -42,6 +42,15 @@ export const projects: Project[] = [
       "A working prototype that runs locally, with simulated notifications and made-up data. It is not ready for real patients.",
     media: [
       {
+        kind: "video",
+        src: "/projects/ClinicFlow/demo.mp4",
+        poster: "/projects/ClinicFlow/demo-poster.jpg",
+        alt: "Demo of ClinicFlow with background music and no speech. Captions on screen describe each step.",
+        caption: "Demo, 72 seconds, with music: a therapist’s day, from booking a session to signing its note.",
+        width: 1920,
+        height: 1080,
+      },
+      {
         kind: "screenshot",
         src: "/projects/ClinicFlow/Clinical.png",
         alt: "ClinicFlow clinical case screen.",
