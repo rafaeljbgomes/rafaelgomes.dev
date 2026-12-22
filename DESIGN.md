@@ -23,7 +23,7 @@ Current design decisions for this site. It is being redesigned one section at a 
 - Type only: name and role as one two-tone headline (112 px on desktop), then what I do, what I'm looking for, and links. No watermark, icons, grid or illustration.
 - Flat `porcelain` ground. One filled pill button; every other action is underlined text. Text sits on the same 5/7 split and 1232 px container as Projects.
 - The navigation is plain text and scrolls away with the page. On phones the name is dropped from it because the headline follows.
-- Projects comes right after the hero, before Focus (on trial). The system diagram once planned for the hero is in the ClinicFlow dialog.
+- Projects comes right after the hero, before Skills (on trial). The system diagram once planned for the hero is in the ClinicFlow dialog.
 
 ## Projects section
 
@@ -33,6 +33,16 @@ Current design decisions for this site. It is being redesigned one section at a 
 - Status, dates and technologies are written as plain words. No pills, status dots, row arrows or separator dots.
 - Links are underlined text. A project name or "How I built it" opens the dialog.
 - 8 px radius on the screenshot only. No shadows and no scroll animation.
+
+## Skills section
+
+- A plain list in the shared 5/7 split: group in muted text, tools as words, hairlines between rows. No cards, icons, tags or proof text; the projects above are the proof.
+- Content comes from `skillGroups` in `src/lib/data.ts`. List only tools I can show or explain. Architecture methods stay in the project stories.
+
+## Two-tone statement
+
+- One large semibold sentence or two, with the main point in `ink` and the rest in `muted-foreground`, like the hero headline. I liked it as an alternative for Skills, but a list is faster to scan there.
+- Use it where the reader should take in one message, not look something up. At most one more on this page, so it stays special.
 
 ## Project dialog
 
@@ -45,4 +55,4 @@ Current design decisions for this site. It is being redesigned one section at a 
 
 ## Not redesigned yet
 
-Focus, Background and Contact still use the previous style (glacier accent, soft cards, pills). The bronze accent from the identity v2 brief (`docs/identity-v2` branch) is not used in the projects section or the hero, so it is currently unused.
+Background and Contact still use the previous style (glacier accent, soft cards, pills). The bronze accent from the identity v2 brief (`docs/identity-v2` branch) is not used in the projects section or the hero, so it is currently unused.

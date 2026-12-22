@@ -2,11 +2,9 @@ import {
   ContactInfo,
   Education,
   Experience,
-  FocusArea,
   PersonalInfo,
-  ProfileHighlight,
   Project,
-  Skill,
+  SkillGroup,
 } from "./types";
 
 export const personalInfo: PersonalInfo = {
@@ -19,99 +17,13 @@ export const personalInfo: PersonalInfo = {
   availability: "Open to junior Backend Engineering, DevOps, Platform Engineering, and Secure Software roles",
 };
 
-export const profileHighlights: ProfileHighlight[] = [
-  {
-    value: "Backend",
-    label: "Service design",
-    detail: "APIs, domain logic, persistence, and dependable service integrations.",
-  },
-  {
-    value: "DevOps",
-    label: "Delivery discipline",
-    detail: "Containers, CI/CD, automated checks, and repeatable deployment workflows.",
-  },
-  {
-    value: "Systems",
-    label: "Architecture thinking",
-    detail: "Service boundaries and technical trade-offs that support reliable change.",
-  },
-];
-
-export const focusAreas: FocusArea[] = [
-  {
-    title: "Backend engineering",
-    eyebrow: "Service foundations",
-    description:
-      "Building maintainable APIs and service layers with clear domain logic, persistence, and integration contracts.",
-    proof: [
-      "Built Spring Boot and Django REST backends with explicit domain and service layers.",
-      "Worked with relational and document databases in product and research projects.",
-      "Focuses on clear contracts, testable business logic, and dependable integrations.",
-    ],
-    tools: ["Java", "Spring Boot", "Django REST", "Node.js", "PostgreSQL", "RabbitMQ"],
-  },
-  {
-    title: "DevOps delivery",
-    eyebrow: "From code to runtime",
-    description:
-      "Making software easier to build, validate, and deploy through containers, automated checks, and repeatable delivery workflows.",
-    proof: [
-      "Configured Docker and Docker Swarm deployment workflows for distributed services.",
-      "Built Jenkins and GitHub Actions pipelines for automated validation.",
-      "Uses automation to make changes safer, repeatable, and easier to review.",
-    ],
-    tools: ["Docker", "Docker Swarm", "Jenkins", "GitHub Actions", "Maven"],
-  },
-  {
-    title: "Architecture decisions",
-    eyebrow: "Systems clarity",
-    description:
-      "Designing service boundaries and integration patterns with explicit trade-offs for maintainability and reliability.",
-    proof: [
-      "Applied ADD, DDD, and clean-architecture practices to guide system decomposition.",
-      "Worked with message-driven coordination and SAGA-style distributed flows.",
-      "Connects architectural choices to reliability, delivery, and maintainability.",
-    ],
-    tools: ["Microservices", "ADD", "DDD", "SAGA", "Clean Architecture", "STRIDE"],
-  },
-];
-
-export const skills: Skill[] = [
-  { name: "Java", category: "languages" },
-  { name: "Python", category: "languages" },
-  { name: "TypeScript", category: "languages" },
-  { name: "JavaScript", category: "languages" },
-  { name: "SQL", category: "languages" },
-  { name: "Spring Boot", category: "backend" },
-  { name: "Django REST Framework", category: "backend" },
-  { name: "Node.js / Express", category: "backend" },
-  { name: "RabbitMQ", category: "backend" },
-  { name: "PostgreSQL", category: "backend" },
-  { name: "MongoDB", category: "backend" },
-  { name: "React", category: "frontend" },
-  { name: "Angular", category: "frontend" },
-  { name: "Vue.js", category: "frontend" },
-  { name: "Tailwind CSS", category: "frontend" },
-  { name: "Microservices", category: "architecture" },
-  { name: "Event-driven architecture", category: "architecture" },
-  { name: "Clean Architecture", category: "architecture" },
-  { name: "DDD", category: "architecture" },
-  { name: "ADD", category: "architecture" },
-  { name: "Docker", category: "devops" },
-  { name: "Docker Compose", category: "devops" },
-  { name: "Docker Swarm", category: "devops" },
-  { name: "Jenkins", category: "devops" },
-  { name: "GitHub Actions", category: "devops" },
-  { name: "Ansible", category: "devops" },
-  { name: "WebAssembly sandboxing", category: "security" },
-  { name: "npm supply-chain security", category: "security" },
-  { name: "JWT / OAuth", category: "security" },
-  { name: "STRIDE", category: "security" },
-  { name: "OWASP ASVS", category: "security" },
-  { name: "JMeter", category: "quality" },
-  { name: "k6", category: "quality" },
-  { name: "Vitest", category: "quality" },
-  { name: "Mocha / Chai / Sinon", category: "quality" },
+export const skillGroups: SkillGroup[] = [
+  { label: "Languages", tools: ["Java", "TypeScript", "Python", "SQL"] },
+  { label: "Backend", tools: ["Spring Boot", "Node.js", "Django REST"] },
+  { label: "Data and messaging", tools: ["PostgreSQL", "MongoDB", "RabbitMQ"] },
+  { label: "Frontend", tools: ["React", "Next.js", "Angular", "Vue.js"] },
+  { label: "Testing", tools: ["JUnit", "Testcontainers", "Playwright"] },
+  { label: "Delivery", tools: ["Docker", "Kubernetes", "Jenkins", "GitHub Actions"] },
 ];
 
 export const projects: Project[] = [

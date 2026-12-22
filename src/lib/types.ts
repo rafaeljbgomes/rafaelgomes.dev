@@ -1,13 +1,5 @@
-export interface Skill {
-  name: string;
-  category: "languages" | "backend" | "frontend" | "architecture" | "devops" | "security" | "quality";
-}
-
-export interface FocusArea {
-  title: string;
-  eyebrow: string;
-  description: string;
-  proof: string[];
+export interface SkillGroup {
+  label: string;
   tools: string[];
 }
 
@@ -89,10 +81,4 @@ export interface PersonalInfo {
   goal: string;
   location: string;
   availability: string;
-}
-
-export interface ProfileHighlight {
-  value: string;
-  label: string;
-  detail: string;
 }
