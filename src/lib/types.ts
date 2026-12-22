@@ -45,33 +45,19 @@ export interface Project {
   card: ProjectCardContent;
 }
 
-export interface Experience {
-  id: string;
-  role: string;
-  company: string;
+export interface BackgroundItem {
+  title: string;
+  organization: string;
   period: string;
-  location: string;
-  description: string;
-  highlights: string[];
-  technologies?: string[];
-}
-
-export interface Education {
-  id: string;
-  degree: string;
-  field: string;
-  institution: string;
-  period: string;
-  status: "completed" | "in-progress";
-  note?: string;
+  note: string;
 }
 
 export interface ContactInfo {
+  headline: string;
+  details: string;
   email: string;
-  location: string;
-  linkedin?: string;
-  github?: string;
-  twitter?: string;
+  linkedin: string;
+  github: string;
 }
 
 export interface PersonalInfo {
@@ -79,6 +65,4 @@ export interface PersonalInfo {
   title: string;
   description: string;
   goal: string;
-  location: string;
-  availability: string;
 }

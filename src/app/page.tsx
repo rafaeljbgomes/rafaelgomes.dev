@@ -13,11 +13,8 @@ export default function Home() {
       <AboutSection />
       <ContactSection />
 
-      <footer className="border-t border-ink/10 py-10">
-        <div className="container-shell flex flex-col justify-between gap-4 text-sm text-muted-foreground md:flex-row md:items-center">
-          <p>© 2026 Rafael Gomes. Junior Backend Engineer with a DevOps delivery focus.</p>
-          <p>Built with Next.js, React, Tailwind CSS, shadcn/ui, and Motion.</p>
-        </div>
+      <footer className="-mt-px bg-graphite-deep px-5 pb-8 text-muted-graphite md:px-6 md:pb-10">
+        <p className="mx-auto max-w-[77rem]">© 2026 Rafael Gomes</p>
       </footer>
     </main>
   );

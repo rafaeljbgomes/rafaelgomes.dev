@@ -1,7 +1,6 @@
 import {
+  BackgroundItem,
   ContactInfo,
-  Education,
-  Experience,
   PersonalInfo,
   Project,
   SkillGroup,
@@ -13,8 +12,6 @@ export const personalInfo: PersonalInfo = {
   description:
     "I design and build backend services with Java and Spring Boot, with clear boundaries, tests and automated delivery.",
   goal: "I finished my Master’s in Software Engineering at ISEP in 2026 and I’m looking for a junior role in Porto, hybrid or remote.",
-  location: "Arouca / Porto, Portugal",
-  availability: "Open to junior Backend Engineering, DevOps, Platform Engineering, and Secure Software roles",
 };
 
 export const skillGroups: SkillGroup[] = [
@@ -251,7 +248,7 @@ export const projects: Project[] = [
   },
   {
     id: "mas-manager",
-    role: "Researcher at GECAD",
+    role: "Research intern at GECAD",
     year: "2024",
     stack: ["Python", "Java", "Vue.js", "MongoDB", "JADE", "PEAK/SPADE"],
     problem:
@@ -299,63 +296,37 @@ export const projects: Project[] = [
   },
 ];
 
-export const experiences: Experience[] = [
+export const background: BackgroundItem[] = [
   {
-    id: "gecad-researcher",
-    role: "Research Software Engineer",
-    company: "GECAD",
-    period: "Feb 2024 - Jun 2024",
-    location: "Porto, Portugal",
-    description:
-      "Built research software for monitoring and coordinating distributed multi-agent systems.",
-    highlights: [
-      "Designed communication layers that bridged agent platforms using HTTP Message Transport Protocols.",
-      "Built a dynamic Vue.js control panel backed by Python and Java services.",
-      "Contributed to an applied research project evaluated at 18/20.",
-    ],
-    technologies: ["Python", "Java", "Vue.js", "Multi-agent systems", "Research prototype"],
+    title: "Master’s in Software Engineering",
+    organization: "Instituto Superior de Engenharia do Porto (ISEP)",
+    period: "Sep 2024 – Jul 2026",
+    note: "My dissertation was about isolating npm packages with WebAssembly. Graded 19/20.",
   },
   {
-    id: "nei-isep",
-    role: "Technical Events & Community Collaborator",
-    company: "NEI-ISEP",
-    period: "Oct 2023 - Jun 2025",
-    location: "Porto, Portugal",
-    description:
-      "Supported the ISEP informatics-engineering community through technical events, student outreach, and peer collaboration.",
-    highlights: [
-      "Coordinated logistics and student outreach for technical workshops and networking sessions.",
-      "Supported a collaborative technical community through events and peer assistance.",
-      "Contributed student perspective to organization planning and community initiatives.",
-    ],
-    technologies: ["Community Leadership", "Event Coordination", "Technical Workshops", "Teamwork"],
-  },
-];
-
-export const education: Education[] = [
-  {
-    id: "masters-software-engineering",
-    degree: "Master's Degree",
-    field: "Software Engineering",
-    institution: "Instituto Superior de Engenharia do Porto",
-    period: "Sep 2024 - 2026",
-    status: "completed",
-    note: "Dissertation: WebAssembly-based isolation mechanisms for mitigating JavaScript and npm supply-chain attacks.",
+    title: "Bachelor’s in Informatics Engineering",
+    organization: "ISEP",
+    period: "Oct 2021 – Jul 2024",
+    note: "Final project graded 18/20.",
   },
   {
-    id: "bachelors-informatics-engineering",
-    degree: "Bachelor's Degree",
-    field: "Informatics Engineering",
-    institution: "Instituto Superior de Engenharia do Porto",
-    period: "Oct 2021 - Jul 2024",
-    status: "completed",
-    note: "Final Project: 18/20. Relevant foundations in computer networks and computer systems.",
+    title: "Research intern",
+    organization: "GECAD",
+    period: "Feb – Jun 2024",
+    note: "A curricular internship for my bachelor’s final project, where I built MAS Manager.",
+  },
+  {
+    title: "Member, Events Department",
+    organization: "Núcleo de Estudantes de Informática (NEI), ISEP",
+    period: "Oct 2023 – Jun 2025",
+    note: "I planned the shifts for two large events and helped run about ten.",
   },
 ];
 
 export const contactInfo: ContactInfo = {
+  headline: "I’m looking for a junior software engineering role in Porto.",
+  details: "Backend is my focus, and I’m open to full-stack too. Hybrid or remote both work for me.",
   email: "rafaeljbgomes@gmail.com",
-  location: "Arouca / Porto, Portugal",
   linkedin: "https://linkedin.com/in/rafaeljbgomes",
   github: "https://github.com/rafaeljbgomes",
 };

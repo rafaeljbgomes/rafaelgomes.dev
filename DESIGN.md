@@ -1,6 +1,6 @@
 # Design
 
-Current design decisions for this site. It is being redesigned one section at a time, so each decision says what it already covers. Where this file and the older briefs in `docs/` disagree, this file wins.
+Current design decisions for this site. Where this file and the older briefs in `docs/` disagree, this file wins.
 
 ## Direction
 
@@ -10,7 +10,7 @@ Current design decisions for this site. It is being redesigned one section at a 
 ## Type
 
 - **Instrument Sans** for everything (whole site, on trial since 2026-12-22). It replaces Space Grotesk, whose quirky letterforms dominated at large sizes. Geist was considered and dropped because it is now a default on developer sites.
-- **IBM Plex Mono** for real code and values. Other sections still use it for labels; remove those as they are redesigned.
+- **IBM Plex Mono** for real code and values.
 - Projects section scale from 1024 px up: 52 px project names, 22 px lead, 17 px body, 14 px code. Semibold for names, medium for links, regular for text.
 
 ## Colour
@@ -42,7 +42,7 @@ Current design decisions for this site. It is being redesigned one section at a 
 ## Two-tone statement
 
 - One large semibold sentence or two, with the main point in `ink` and the rest in `muted-foreground`, like the hero headline. I liked it as an alternative for Skills, but a list is faster to scan there.
-- Use it where the reader should take in one message, not look something up. At most one more on this page, so it stays special.
+- Use it where the reader should take in one message, not look something up. On this page that is Contact only, so it stays special.
 
 ## Project dialog
 
@@ -53,6 +53,17 @@ Current design decisions for this site. It is being redesigned one section at a 
 - Videos show a poster frame of the result and download only when played.
 - Don't repeat the picture already used in the section.
 
-## Not redesigned yet
+## Background section
 
-Background and Contact still use the previous style (glacier accent, soft cards, pills). The bronze accent from the identity v2 brief (`docs/identity-v2` branch) is not used in the projects section or the hero, so it is currently unused.
+- Same list as Skills: dates in muted text, then title, organisation and one plain sentence. Degrees come first.
+- Titles match my CV. GECAD was a curricular internship, so it is "Research intern".
+
+## Contact section and footer
+
+- The two-tone statement on `graphite-deep`, so the page closes in the same voice as the hero and the same ground as Projects.
+- It asks for a software engineering role and names backend as the focus, because I am also open to full-stack. The hero keeps "Backend engineer" as the one clear position.
+- The button shows the email address itself, so it can be read or copied without a mail app. The footer is only my name and the year.
+
+## Whole page
+
+- Every section now follows this file. The glacier accent, soft cards, pills, small uppercase labels and scroll animation are gone. The bronze accent from the identity v2 brief (`docs/identity-v2` branch) is not used.

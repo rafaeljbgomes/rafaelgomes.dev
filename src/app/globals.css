@@ -14,13 +14,13 @@
   --secondary-foreground: #242529;
   --muted: #eceeec;
   --muted-foreground: #5f646b;
-  --accent: #e7eef2;
+  --accent: #eceeec;
   --accent-foreground: #141416;
   --destructive: oklch(57.7% 0.245 27.325);
   --destructive-foreground: #ffffff;
   --border: #dedfdd;
   --input: #dedfdd;
-  --ring: #8fbfda;
+  --ring: #5f646b;
   --radius: 1.75rem;
 
   --porcelain: #f7f7f4;
@@ -32,7 +32,6 @@
   --graphite-card-soft: #111317;
   --muted-ink: #5f646b;
   --muted-graphite: #a8adb5;
-  --glacier: #8fbfda;
   --silver: #e7e9ec;
 }
 
@@ -67,7 +66,6 @@
   --color-graphite-ink: var(--graphite-ink);
   --color-graphite-card: var(--graphite-card);
   --color-graphite-card-soft: var(--graphite-card-soft);
-  --color-glacier: var(--glacier);
   --color-silver: var(--silver);
   --color-muted-graphite: var(--muted-graphite);
 
@@ -91,9 +89,7 @@ html {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 50% -18%, rgba(143, 191, 218, 0.22), transparent 30rem),
-    linear-gradient(180deg, #ffffff 0%, var(--porcelain) 42%, #f0f0ed 100%);
+  background: var(--porcelain);
   color: var(--foreground);
   font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
@@ -102,56 +98,11 @@ body {
 }
 
 ::selection {
-  background: rgba(143, 191, 218, 0.34);
-}
-
-.font-display {
-  font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  background: rgba(120, 124, 130, 0.35);
 }
 
 .font-technical {
   font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.section-shell {
-  position: relative;
-  overflow: hidden;
-  padding-block: clamp(5.5rem, 9vw, 9rem);
-}
-
-.container-shell {
-  width: min(1540px, calc(100% - clamp(2rem, 5vw, 5rem)));
-  margin-inline: auto;
-}
-
-.text-balance {
-  text-wrap: balance;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--muted-ink);
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: var(--glacier);
-  content: "";
-}
-
-.soft-card {
-  border: 1px solid rgba(20, 20, 22, 0.06);
-  background: rgba(255, 255, 255, 0.76);
-  box-shadow: 0 24px 80px rgba(20, 20, 22, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 @media (prefers-reduced-motion: reduce) {
