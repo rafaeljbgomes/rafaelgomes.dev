@@ -34,15 +34,16 @@ export function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.24 }}
       transition={{ duration: 0.68, delay: index * 0.05, ease }}
-      className="grid w-full shrink-0 snap-start overflow-hidden rounded-[2.25rem] border border-porcelain/10 bg-white/[0.035] shadow-[0_30px_90px_rgba(0,0,0,0.36)] lg:w-[min(1320px,calc(100vw-3rem))] lg:grid-cols-[1.02fr_0.98fr]"
+      className="grid w-full shrink-0 snap-start overflow-hidden rounded-[2.25rem] border border-porcelain/10 bg-white/[0.035] shadow-[0_30px_90px_rgba(0,0,0,0.36)] lg:grid-cols-[1.02fr_0.98fr]"
     >
-      <div className="relative min-h-[25rem] overflow-hidden bg-graphite-card-soft lg:min-h-[30rem]">
-        {media ? <ProjectMediaDisplay media={media} projectTitle={project.title} mode="preview" /> : <div className="flex size-full items-center justify-center text-sm text-porcelain/40">Project media</div>}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/64 via-black/8 to-transparent" />
-        <div className="absolute left-5 top-5 rounded-full bg-glacier/90 px-3 py-1 font-technical text-xs font-semibold text-graphite-ink">
+      <div className="flex flex-col gap-4 bg-graphite-card-soft p-5">
+        <div className="self-start rounded-full bg-glacier/90 px-3 py-1 font-technical text-xs font-semibold text-graphite-ink">
           {project.accent} / {String(projectCount).padStart(2, "0")}
         </div>
-        <div className="absolute bottom-5 left-5 flex items-center gap-4 font-technical text-xs uppercase tracking-[0.08em] text-porcelain/80">
+        <div className="relative aspect-video overflow-hidden rounded-[1rem] lg:aspect-auto lg:min-h-[24rem] lg:flex-1">
+          {media ? <ProjectMediaDisplay media={media} projectTitle={project.title} mode="preview" /> : <div className="flex size-full items-center justify-center text-sm text-porcelain/40">Project media</div>}
+        </div>
+        <div className="flex items-center gap-4 font-technical text-xs uppercase tracking-[0.08em] text-porcelain/80">
           <span className="inline-flex items-center gap-2"><span className="size-1.5 rounded-full bg-glacier" />{getProjectStatusLabel(project.status)}</span>
           {project.year && <span>{project.year}</span>}
         </div>

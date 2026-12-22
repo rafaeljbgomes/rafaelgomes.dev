@@ -13,15 +13,14 @@ export function ProjectMediaDisplay({
   projectTitle: string;
   mode: MediaMode;
 }) {
-  const imageClassName = mode === "fullscreen" ? "object-contain" : "object-cover";
   const sizes = mode === "fullscreen" ? "100vw" : mode === "gallery" ? "(max-width: 1280px) 100vw, 62vw" : "(max-width: 768px) 100vw, 58vw";
 
   if (media.type === "image") {
-    return <Image src={media.src} alt={media.alt ?? projectTitle} fill sizes={sizes} className={imageClassName} />;
+    return <Image src={media.src} alt={media.alt ?? projectTitle} fill sizes={sizes} className="object-contain" />;
   }
 
   if (mode === "preview" && media.poster) {
-    return <Image src={media.poster} alt={media.alt ?? projectTitle} fill sizes={sizes} className="object-cover" />;
+    return <Image src={media.poster} alt={media.alt ?? projectTitle} fill sizes={sizes} className="object-contain" />;
   }
 
   return (
@@ -33,7 +32,7 @@ export function ProjectMediaDisplay({
       playsInline
       preload="metadata"
       aria-label={media.alt ?? `${projectTitle} video`}
-      className={`size-full ${imageClassName}`}
+      className="size-full object-contain"
     />
   );
 }
