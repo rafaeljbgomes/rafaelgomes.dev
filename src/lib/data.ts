@@ -11,10 +11,10 @@ import {
 
 export const personalInfo: PersonalInfo = {
   name: "Rafael Gomes",
-  title: "Junior Backend Engineer",
-  subtitle: "Backend Engineering & DevOps Delivery",
+  title: "Backend engineer",
   description:
-    "I build backend services and reliable delivery workflows, with practical experience in APIs, data persistence, containers, CI/CD, and distributed-system design.",
+    "I design and build backend services with Java and Spring Boot, with clear boundaries, tests and automated delivery.",
+  goal: "I finished my Master’s in Software Engineering at ISEP in 2026 and I’m looking for a junior role in Porto, hybrid or remote.",
   location: "Arouca / Porto, Portugal",
   availability: "Open to junior Backend Engineering, DevOps, Platform Engineering, and Secure Software roles",
 };
@@ -141,6 +141,14 @@ export const projects: Project[] = [
         height: 781,
       },
       {
+        kind: "diagram",
+        src: "/projects/ClinicFlow/event-flow.png",
+        alt: "The appointment service sends events through RabbitMQ to the clinical and notification services.",
+        caption: "Part of the event flow. Services share events, never a database.",
+        width: 1280,
+        height: 860,
+      },
+      {
         kind: "screenshot",
         src: "/projects/ClinicFlow/Patients.png",
         alt: "ClinicFlow patient list.",
@@ -251,20 +259,20 @@ export const projects: Project[] = [
   },
   {
     id: "microservices-reengineering",
-    role: "Backend developer, team project",
+    role: "Backend developer, team of three",
     year: "2024",
     stack: ["Java", "Spring Boot", "RabbitMQ", "Docker Swarm", "Jenkins"],
     problem:
       "A library management system was a modular monolith: its modules were separate in the code, but still had to be deployed together.",
     contribution:
-      "I built the Lending service from API to database, with its tests and Jenkins pipeline. I also wrote the Docker Swarm deployment for the whole project.",
+      "I built the Lending service from API to database, with its tests and Jenkins pipeline. I also set up the Docker Swarm deployment.",
     decisions: [
       "We used the Strangler Fig pattern to move the system to services one module at a time, instead of rewriting it at once.",
       "We used Attribute-Driven Design to decide where to split it.",
       "Services coordinate through RabbitMQ, using sagas for work that spans more than one.",
     ],
     outcome:
-      "Four working Spring Boot services. Mine has 59 automated tests.",
+      "The modules now run as separate Spring Boot services. Mine has 59 automated tests.",
     media: [
       {
         kind: "diagram",

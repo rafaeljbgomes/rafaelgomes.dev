@@ -85,8 +85,8 @@ export interface ContactInfo {
 export interface PersonalInfo {
   name: string;
   title: string;
-  subtitle: string;
   description: string;
+  goal: string;
   location: string;
   availability: string;
 }

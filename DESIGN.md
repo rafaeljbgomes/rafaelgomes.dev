@@ -18,6 +18,13 @@ Current design decisions for this site. It is being redesigned one section at a 
 - Projects section: `graphite-deep` ground, `porcelain` text, `muted-graphite` for secondary text, `porcelain` at 15% for hairlines. No accent colour.
 - The ground runs edge to edge. It is not a rounded panel.
 
+## Hero
+
+- Type only: name and role as one two-tone headline (112 px on desktop), then what I do, what I'm looking for, and links. No watermark, icons, grid or illustration.
+- Flat `porcelain` ground. One filled pill button; every other action is underlined text. Text sits on the same 5/7 split and 1232 px container as Projects.
+- The navigation is plain text and scrolls away with the page. On phones the name is dropped from it because the headline follows.
+- Projects comes right after the hero, before Focus (on trial). The system diagram once planned for the hero is in the ClinicFlow dialog.
+
 ## Projects section
 
 - Two features, then a plain list. Content comes from `card` and `featured` in `src/lib/data.ts`; the full story stays in the detail dialog.
@@ -38,4 +45,4 @@ Current design decisions for this site. It is being redesigned one section at a 
 
 ## Not redesigned yet
 
-Hero, Focus, Background, Contact and navigation still use the previous style (glacier accent, soft cards, pills). The bronze accent from the identity v2 brief (`docs/identity-v2` branch) is not used in the projects section; decide on it when the hero is redesigned.
+Focus, Background and Contact still use the previous style (glacier accent, soft cards, pills). The bronze accent from the identity v2 brief (`docs/identity-v2` branch) is not used in the projects section or the hero, so it is currently unused.
