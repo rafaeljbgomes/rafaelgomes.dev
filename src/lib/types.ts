@@ -12,11 +12,13 @@ export interface FocusArea {
 }
 
 export interface ProjectMedia {
-  type: "image" | "video";
+  kind: "screenshot" | "diagram" | "video";
   src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
   poster?: string;
-  alt?: string;
-  caption?: string;
 }
 
 export interface ProjectProof {
@@ -38,11 +40,7 @@ export interface ProjectCardContent {
 
 export interface Project {
   id: string;
-  title: string;
-  summary: string;
-  focus: string;
   role: string;
-  status: "research" | "completed" | "in-progress";
   year?: string;
   stack: string[];
   problem: string;

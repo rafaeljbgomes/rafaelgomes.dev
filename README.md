@@ -19,7 +19,7 @@ Open [http://localhost:3000](http://localhost:3000) while the development server
 
 - `src/app`: App Router layout, metadata, global styles, and the home page.
 - `src/components/sections`: server-rendered page sections and their visual shells.
-- `src/components/projects`: the project showcase, media gallery, detail dialog, and fullscreen dialog.
+- `src/components/projects`: the project showcase, detail dialog, and media figures.
 - `src/lib/data.ts`: portfolio content; keep project media, copy, and URLs centralized here.
 
 The page shell remains server-rendered. Only the project showcase and dialog tree are client components, along with the sections that animate, because they need state, animation preferences, and focus-managed dialogs.
@@ -44,4 +44,4 @@ Project media is currently configured in `src/lib/data.ts`. Remote images must b
 
 ## Manual QA
 
-Before release, check the projects section on desktop and narrow mobile widths, keyboard navigation, dialog focus return, Escape/backdrop closing, fullscreen media, reduced-motion preferences, and external links.
+Before release, check the projects section on desktop and narrow mobile widths, keyboard navigation, dialog focus return, Escape/backdrop closing, video playback, full-size image links, reduced-motion preferences, and external links.

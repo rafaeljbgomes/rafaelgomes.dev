@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
+import { focusClassName, linkClassName } from "@/components/projects/project-styles";
 import type { Project, ProjectProof } from "@/lib/types";
 
 const ProjectDetailDialog = dynamic(() => import("@/components/projects/project-detail-dialog").then((module) => module.ProjectDetailDialog), { ssr: false });
@@ -11,8 +12,6 @@ const ProjectDetailDialog = dynamic(() => import("@/components/projects/project-
 type OpenProject = (projectId: string, trigger: HTMLButtonElement) => void;
 
 const splitClassName = "grid gap-y-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12";
-const linkClassName = "underline decoration-porcelain/40 decoration-1 underline-offset-[5px] transition-colors duration-150 hover:decoration-porcelain";
-const focusClassName = "rounded-[2px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-porcelain";
 
 export function ProjectShowcase({ projects }: { projects: Project[] }) {
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
@@ -54,7 +53,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      {activeProject && <ProjectDetailDialog project={activeProject} projectIndex={projects.indexOf(activeProject)} projectCount={projects.length} open onOpenChange={(open) => { if (!open) closeProject(); }} />}
+      {activeProject && <ProjectDetailDialog project={activeProject} open onOpenChange={(open) => { if (!open) closeProject(); }} />}
     </>
   );
 }

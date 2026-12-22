@@ -117,12 +117,7 @@ export const skills: Skill[] = [
 export const projects: Project[] = [
   {
     id: "clinicflow",
-    title: "ClinicFlow",
-    summary:
-      "Building a cloud-native therapy-practice platform prototype with role-aware workflows, event-driven services, and a locally runnable delivery stack.",
-    focus: "Backend / Cloud-native systems",
     role: "Full-stack & Backend Engineer",
-    status: "in-progress",
     year: "2026",
     stack: ["Java", "Spring Boot", "PostgreSQL", "RabbitMQ", "Next.js", "Docker", "Helm", "Kubernetes", "Jenkins"],
     problem:
@@ -138,29 +133,28 @@ export const projects: Project[] = [
       "An active, locally runnable portfolio prototype with psychologist, patient, appointment, clinical, and simulated-notification flows. It uses synthetic demonstration data and is not production clinical software.",
     media: [
       {
-        type: "image",
-        src: "/projects/ClinicFlow/Today.png",
-        alt: "ClinicFlow psychologist practice workspace dashboard.",
-      },
-      {
-        type: "image",
-        src: "/projects/ClinicFlow/Patients.png",
-        alt: "ClinicFlow patient management workspace.",
-      },
-      {
-        type: "image",
-        src: "/projects/ClinicFlow/Calendar.png",
-        alt: "ClinicFlow appointment calendar.",
-      },
-      {
-        type: "image",
+        kind: "screenshot",
         src: "/projects/ClinicFlow/Clinical.png",
-        alt: "ClinicFlow clinical case and care-plan workspace.",
+        alt: "ClinicFlow clinical case screen.",
+        caption: "A clinical case, with the care plan and session records.",
+        width: 1337,
+        height: 781,
       },
       {
-        type: "image",
-        src: "/projects/ClinicFlow/Login.png",
-        alt: "ClinicFlow sign-in screen.",
+        kind: "screenshot",
+        src: "/projects/ClinicFlow/Patients.png",
+        alt: "ClinicFlow patient list.",
+        caption: "The patient list, with consent and status.",
+        width: 1337,
+        height: 777,
+      },
+      {
+        kind: "screenshot",
+        src: "/projects/ClinicFlow/Calendar.png",
+        alt: "ClinicFlow session schedule.",
+        caption: "The session schedule.",
+        width: 1337,
+        height: 777,
       },
     ],
     githubUrl: "https://github.com/rafaeljbgomes/ClinicFlow",
@@ -180,14 +174,9 @@ export const projects: Project[] = [
   },
   {
     id: "wasm-sandbox",
-    title: "WebAssembly npm Sandbox Plugin",
-    summary:
-      "Developed a Webpack plugin that isolates selected third-party npm dependencies in a WebAssembly-backed JavaScript sandbox.",
-    focus: "Master's dissertation / Security tooling",
     role: "Security Tooling & Research Engineer",
-    status: "completed",
     year: "2025-2026",
-    stack: ["TypeScript", "Webpack", "WebAssembly", "QuickJS", "JavaScript Security"],
+    stack: ["TypeScript", "Webpack", "WebAssembly", "QuickJS"],
     problem:
       "Browser applications rely on third-party npm packages that can execute with broad ambient capabilities, creating supply-chain risk.",
     contribution:
@@ -201,24 +190,37 @@ export const projects: Project[] = [
       "The completed project provides a working isolation mechanism and evidence on the compatibility and performance trade-offs involved.",
     media: [
       {
-        type: "video",
+        kind: "video",
         src: "/projects/webpack-wasm-sandbox/demo.mp4",
-        alt: "Demonstration of the WebAssembly sandbox plugin.",
+        poster: "/projects/webpack-wasm-sandbox/demo-poster.jpg",
+        alt: "Demo of the WebAssembly sandbox plugin.",
+        caption: "Demo: the same patched package, first without the plugin and then with it.",
+        width: 1920,
+        height: 1080,
       },
       {
-        type: "image",
+        kind: "diagram",
         src: "/projects/webpack-wasm-sandbox/architecture-build-time.png",
-        alt: "Build-time architecture of the WebAssembly sandbox plugin.",
+        alt: "Build-time sequence diagram, in Portuguese.",
+        caption: "At build time, the plugin reads the isolation policy and points imports to a generated proxy. The diagrams are in Portuguese.",
+        width: 1196,
+        height: 593,
       },
       {
-        type: "image",
-        src: "/projects/webpack-wasm-sandbox/architecture-components.png",
-        alt: "Component architecture of the WebAssembly sandbox plugin.",
-      },
-      {
-        type: "image",
+        kind: "diagram",
         src: "/projects/webpack-wasm-sandbox/architecture-runtime.png",
-        alt: "Runtime architecture of the WebAssembly sandbox plugin.",
+        alt: "Runtime sequence diagram, in Portuguese.",
+        caption: "At runtime, calls cross into the sandbox through a mediated layer, which only exposes the host features the policy allows.",
+        width: 1411,
+        height: 916,
+      },
+      {
+        kind: "diagram",
+        src: "/projects/webpack-wasm-sandbox/architecture-components.png",
+        alt: "Component diagram, in Portuguese.",
+        caption: "How the plugin, proxy, sandbox manager and isolated package connect.",
+        width: 726,
+        height: 1169,
       },
     ],
     githubUrl: "https://github.com/rafaeljbgomes/webpack-wasm-sandbox-plugin",
@@ -249,14 +251,9 @@ export const projects: Project[] = [
   },
   {
     id: "microservices-reengineering",
-    title: "Microservices Reengineering Platform",
-    summary:
-      "Reengineered a monolithic application into a service-oriented platform with explicit boundaries, asynchronous coordination, and automated delivery.",
-    focus: "Architecture / Backend / DevOps",
     role: "Backend & DevOps Engineer",
-    status: "completed",
     year: "2024",
-    stack: ["Java", "Spring Boot", "RabbitMQ", "Docker Swarm", "Jenkins", "CI/CD"],
+    stack: ["Java", "Spring Boot", "RabbitMQ", "Docker Swarm", "Jenkins"],
     problem:
       "A monolithic application needed clearer domain ownership, safer cross-service coordination, and a repeatable way to deploy distributed changes.",
     contribution:
@@ -270,19 +267,28 @@ export const projects: Project[] = [
       "Produced a working service-oriented platform with clearer domain boundaries, asynchronous coordination, and an automated deployment path.",
     media: [
       {
-        type: "image",
-        src: "/projects/microservices-reengineering/DomainModel.png",
-        alt: "Domain model for the microservices reengineering platform.",
-      },
-      {
-        type: "image",
+        kind: "diagram",
         src: "/projects/microservices-reengineering/VL_N2_P2.png",
-        alt: "Architecture view for the microservices reengineering platform.",
+        alt: "Component diagram of the services, their databases and the message broker.",
+        caption: "Each service has its own database and talks to the others through a RabbitMQ message broker.",
+        width: 1553,
+        height: 519,
       },
       {
-        type: "image",
+        kind: "diagram",
         src: "/projects/microservices-reengineering/VL_N3.png",
-        alt: "Deployment view for the microservices reengineering platform.",
+        alt: "Component diagram of the layers inside a service.",
+        caption: "The layers inside a service, from routes and drivers down to the domain.",
+        width: 2364,
+        height: 1641,
+      },
+      {
+        kind: "diagram",
+        src: "/projects/microservices-reengineering/DomainModel.png",
+        alt: "Domain model with books, authors, readers, lendings and fines.",
+        caption: "The domain: a library with books, authors, readers and lendings.",
+        width: 489,
+        height: 671,
       },
     ],
     card: {
@@ -293,12 +299,7 @@ export const projects: Project[] = [
   },
   {
     id: "diabetes-literacy-assistant",
-    title: "Diabetes Literacy Assistant",
-    summary:
-      "Built backend and delivery foundations for a patient-facing diabetes platform with Django REST, secure authentication, and a React interface.",
-    focus: "Full-stack health-tech product",
     role: "Backend, Integration & CI Engineer",
-    status: "completed",
     year: "2024",
     stack: ["Django REST", "React", "TypeScript", "PostgreSQL", "Docker", "GitHub Actions"],
     problem:
@@ -314,9 +315,13 @@ export const projects: Project[] = [
       "Delivered a structured backend foundation and automated validation workflow that supported safer iteration on the health-tech product.",
     media: [
       {
-        type: "video",
+        kind: "video",
         src: "/projects/diabetes-literacy-assistant/labdsoft_demo2.mp4",
-        alt: "Demonstration of the Diabetes Literacy Assistant.",
+        poster: "/projects/diabetes-literacy-assistant/demo-poster.jpg",
+        alt: "Demo of the Diabetes Literacy Assistant.",
+        caption: "Demo of the app, in Portuguese: glossary, blood glucose records, reports and reminders.",
+        width: 1920,
+        height: 1080,
       },
     ],
     card: {
@@ -327,12 +332,7 @@ export const projects: Project[] = [
   },
   {
     id: "mas-manager",
-    title: "MAS Manager",
-    summary:
-      "Developed a research prototype for monitoring and coordinating distributed multi-agent systems through a centralized web interface.",
-    focus: "GECAD research prototype",
     role: "Research Software Engineer",
-    status: "completed",
     year: "2024",
     stack: ["Python", "Java", "Vue.js", "MongoDB", "JADE", "PEAK/SPADE"],
     problem:
@@ -348,19 +348,29 @@ export const projects: Project[] = [
       "Delivered a working management interface for the research prototype; the project received an 18/20 evaluation.",
     media: [
       {
-        type: "video",
+        kind: "video",
         src: "/projects/MASManager/demonstração_PESTI.mp4",
-        alt: "Demonstration of the MAS Manager interface.",
+        poster: "/projects/MASManager/demo-poster.jpg",
+        alt: "Demo of the MAS Manager interface.",
+        caption: "Demo: managing PEAK and JADE systems from one web interface.",
+        width: 1920,
+        height: 930,
       },
       {
-        type: "image",
+        kind: "diagram",
         src: "/projects/MASManager/Diagramama_Componentes_v3.png",
-        alt: "Component diagram for the MAS Manager research prototype.",
+        alt: "Component diagram of MAS Manager.",
+        caption: "PEAK and JADE systems are each reached through their own component, behind a REST API.",
+        width: 2872,
+        height: 2464,
       },
       {
-        type: "image",
+        kind: "diagram",
         src: "/projects/MASManager/Modelo_Dominio.png",
-        alt: "Domain model for the MAS Manager research prototype.",
+        alt: "Domain model of MAS Manager.",
+        caption: "The domain model: systems, agents, communities and messages.",
+        width: 3504,
+        height: 1988,
       },
     ],
     card: {

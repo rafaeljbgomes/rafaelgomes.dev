@@ -27,6 +27,15 @@ Current design decisions for this site. It is being redesigned one section at a 
 - Links are underlined text. A project name or "How I built it" opens the dialog.
 - 8 px radius on the screenshot only. No shadows and no scroll animation.
 
+## Project dialog
+
+- One scrolling page, not a dashboard: lead, one main picture or video, then problem, work, decisions and result, then the remaining media.
+- Same words, type and hairlines as the section, on a 1/2 column split. Ground is `graphite-card-soft`, one step lighter than the section, so the panel reads as being on top.
+- Fills the screen below 1024 px. Above that it is a 1120 px panel with a 12 px radius. The name and close button stay visible while scrolling.
+- All media is shown at its own proportions with a caption; no carousel. Diagrams sit on white because several have transparent backgrounds. "Open full size" opens the original file.
+- Videos show a poster frame of the result and download only when played.
+- Don't repeat the picture already used in the section.
+
 ## Not redesigned yet
 
-Hero, Focus, Background, Contact, navigation and the project dialog still use the previous style (glacier accent, soft cards, pills). The bronze accent from the identity v2 brief (`docs/identity-v2` branch) is not used in the projects section; decide on it when the hero is redesigned.
+Hero, Focus, Background, Contact and navigation still use the previous style (glacier accent, soft cards, pills). The bronze accent from the identity v2 brief (`docs/identity-v2` branch) is not used in the projects section; decide on it when the hero is redesigned.
