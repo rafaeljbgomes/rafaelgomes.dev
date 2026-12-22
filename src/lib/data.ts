@@ -121,16 +121,16 @@ export const projects: Project[] = [
     year: "2026",
     stack: ["Java", "Spring Boot", "PostgreSQL", "RabbitMQ", "Next.js", "Docker", "Helm", "Kubernetes", "Jenkins"],
     problem:
-      "Therapy-practice workflows need clear ownership of patient, appointment, clinical, and notification responsibilities while keeping browser sessions and cross-service communication deliberate.",
+      "A therapy practice handles patients, appointments and private clinical notes. I wanted each part to change on its own, without exposing clinical data to the others.",
     contribution:
-      "I designed and implemented the local vertical slice across the Next.js BFF, five Spring Boot services, service-owned persistence, asynchronous notifications, and delivery tooling.",
+      "I built it alone: the four services, the Next.js app, sign-in with Keycloak, and the Docker and Kubernetes setup.",
     decisions: [
-      "Kept domain logic behind Clean Architecture boundaries, with each service owning its database and Flyway migrations.",
-      "Used a same-origin Next.js BFF with HttpOnly sessions and CSRF protection, while services validate signed JWT claims and enforce ownership rules.",
-      "Connected services through RabbitMQ topic events with explicit contracts, then packaged the local stack with Docker Compose and Helm for Docker Desktop Kubernetes.",
+      "Each service owns its database. Clinical details never leave the clinical service.",
+      "Appointment events are saved together with the appointment, then sent, so they aren’t lost if RabbitMQ is down.",
+      "The session is kept in a cookie that page scripts can’t read.",
     ],
     outcome:
-      "An active, locally runnable portfolio prototype with psychologist, patient, appointment, clinical, and simulated-notification flows. It uses synthetic demonstration data and is not production clinical software.",
+      "A working prototype that runs locally, with simulated notifications and made-up data. It is not ready for real patients.",
     media: [
       {
         kind: "screenshot",
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     card: {
       title: "ClinicFlow",
       context: "2026, in progress",
-      lead: "A platform prototype for therapy practices. I designed and built five Spring Boot services, each with its own database, that talk through RabbitMQ events.",
+      lead: "A platform prototype for therapy practices. I designed and built four Spring Boot services, each with its own database, that talk through RabbitMQ events.",
       stack: "Java, Spring Boot, PostgreSQL, RabbitMQ, Next.js and Kubernetes. The screen shows synthetic data.",
       image: {
         src: "/projects/ClinicFlow/Today.png",
@@ -178,16 +178,16 @@ export const projects: Project[] = [
     year: "2025-2026",
     stack: ["TypeScript", "Webpack", "WebAssembly", "QuickJS"],
     problem:
-      "Browser applications rely on third-party npm packages that can execute with broad ambient capabilities, creating supply-chain risk.",
+      "An npm package runs with the same access as the rest of the page. If one is compromised, it can read storage or change shared code.",
     contribution:
-      "I built the Webpack integration, sandbox execution bridge, policy experiments, and performance-measurement workflow used to evaluate the approach.",
+      "I designed and built the Webpack plugin and the sandbox, then tested security, compatibility and speed.",
     decisions: [
-      "Used QuickJS compiled to WebAssembly to isolate dependency execution.",
-      "Built a JSON-RPC-style bridge between host code and sandboxed execution.",
-      "Measured runtime overhead and compatibility constraints as part of the evaluation.",
+      "Each package runs inside its own WebAssembly module, with its own QuickJS engine.",
+      "A package gets no browser features unless the configuration allows them.",
+      "The app keeps its normal imports. The plugin swaps in the sandboxed version during the build.",
     ],
     outcome:
-      "The completed project provides a working isolation mechanism and evidence on the compatibility and performance trade-offs involved.",
+      "It stopped the harmful effect in all three attack scenarios. Seven of the ten libraries kept over 80% of their original test results. The cost is speed: a Lodash test ran 1,351 times slower, or 78 times slower once calls were grouped. Graded 19/20.",
     media: [
       {
         kind: "video",
@@ -251,20 +251,20 @@ export const projects: Project[] = [
   },
   {
     id: "microservices-reengineering",
-    role: "Backend & DevOps Engineer",
+    role: "Backend developer, team project",
     year: "2024",
     stack: ["Java", "Spring Boot", "RabbitMQ", "Docker Swarm", "Jenkins"],
     problem:
-      "A monolithic application needed clearer domain ownership, safer cross-service coordination, and a repeatable way to deploy distributed changes.",
+      "A library management system was a modular monolith: its modules were separate in the code, but still had to be deployed together.",
     contribution:
-      "I contributed to the service decomposition, implemented backend coordination patterns, and configured containerized delivery with Docker Swarm and Jenkins.",
+      "I built the Lending service from API to database, with its tests and Jenkins pipeline. I also wrote the Docker Swarm deployment for the whole project.",
     decisions: [
-      "Applied Attribute-Driven Design to make service-boundary decisions explicit.",
-      "Used RabbitMQ and SAGA-style coordination for cross-service consistency.",
-      "Separated deployment concerns through container images and automated pipeline stages.",
+      "We used the Strangler Fig pattern to move the system to services one module at a time, instead of rewriting it at once.",
+      "We used Attribute-Driven Design to decide where to split it.",
+      "Services coordinate through RabbitMQ, using sagas for work that spans more than one.",
     ],
     outcome:
-      "Produced a working service-oriented platform with clearer domain boundaries, asynchronous coordination, and an automated deployment path.",
+      "Four working Spring Boot services. Mine has 59 automated tests.",
     media: [
       {
         kind: "diagram",
@@ -293,26 +293,25 @@ export const projects: Project[] = [
     ],
     card: {
       title: "Microservices Reengineering",
-      lead: "A monolith split into services with explicit boundaries and automated delivery.",
+      lead: "A modular monolith turned into services, one module at a time.",
       stack: "Java, Spring Boot, RabbitMQ, Docker Swarm.",
     },
   },
   {
     id: "diabetes-literacy-assistant",
-    role: "Backend, Integration & CI Engineer",
+    role: "Full-stack developer, team of five",
     year: "2024",
     stack: ["Django REST", "React", "TypeScript", "PostgreSQL", "Docker", "GitHub Actions"],
     problem:
-      "The product needed to support diabetes-related tracking, guidance, and AI-assisted interactions while maintaining an accessible, structured user experience.",
+      "People with diabetes need to record readings, remember tasks and understand medical terms. The app puts these in one place.",
     contribution:
-      "I worked on backend service layers, JWT authentication, AI-assistant integration, and automated validation with GitHub Actions.",
+      "I reworked registration and sign-in, and built password reset, reminders and reports. I also wrote backend tests and reviewed teammates’ code.",
     decisions: [
-      "Separated REST APIs from persistence through domain models, service layers, and repositories.",
-      "Implemented token-based authentication and prompt auditing around the AI assistant.",
-      "Configured automated unit and integration checks for the delivery workflow.",
+      "Sign-in uses JWT tokens.",
+      "API code is kept separate from business rules and data access.",
     ],
     outcome:
-      "Delivered a structured backend foundation and automated validation workflow that supported safer iteration on the health-tech product.",
+      "A working app, shown in the demo.",
     media: [
       {
         kind: "video",
@@ -326,26 +325,25 @@ export const projects: Project[] = [
     ],
     card: {
       title: "Diabetes Literacy Assistant",
-      lead: "Backend, sign-in and automated checks for a patient-facing platform.",
+      lead: "An app that helps people understand and track their diabetes. I worked on sign-in, reminders and reports.",
       stack: "Django REST, React, PostgreSQL.",
     },
   },
   {
     id: "mas-manager",
-    role: "Research Software Engineer",
+    role: "Researcher at GECAD",
     year: "2024",
     stack: ["Python", "Java", "Vue.js", "MongoDB", "JADE", "PEAK/SPADE"],
     problem:
-      "Research teams needed a practical way to visualize and coordinate heterogeneous multi-agent systems operating across different frameworks.",
+      "The team built multi-agent systems with two frameworks, JADE and PEAK. As the systems grew in number and complexity, they became hard to manage without one central tool.",
     contribution:
-      "I implemented web-interface flows and communication bridges between agent frameworks, supporting lifecycle and transport-protocol experiments.",
+      "I built three parts: a Java service for JADE, a Python service for PEAK, and the Vue.js interface.",
     decisions: [
-      "Bridged JADE and PEAK/SPADE through HTTP Message Transport Protocol experiments.",
-      "Used Python, Java, and Vue.js to connect research models to an operational control surface.",
-      "Documented technical behaviour and experimental findings for academic evaluation.",
+      "Each framework has its own service. JADE and PEAK communicate in different ways, and a native service for each made that easier.",
+      "MongoDB stores the agents, events and messages. With that much data, speed and scale mattered more than complex relations.",
     ],
     outcome:
-      "Delivered a working management interface for the research prototype; the project received an 18/20 evaluation.",
+      "One interface for both frameworks, tested with up to 10 agents and over 100 messages. Graded 18/20.",
     media: [
       {
         kind: "video",
@@ -401,7 +399,7 @@ export const experiences: Experience[] = [
     id: "nei-isep",
     role: "Technical Events & Community Collaborator",
     company: "NEI-ISEP",
-    period: "Oct 2021 - Present",
+    period: "Oct 2023 - Jun 2025",
     location: "Porto, Portugal",
     description:
       "Supported the ISEP informatics-engineering community through technical events, student outreach, and peer collaboration.",
@@ -436,8 +434,8 @@ export const education: Education[] = [
 ];
 
 export const contactInfo: ContactInfo = {
-  email: "rafaelgomes1973@gmail.com",
+  email: "rafaeljbgomes@gmail.com",
   location: "Arouca / Porto, Portugal",
-  linkedin: "https://linkedin.com/in/rafael-gomes-42316928b",
+  linkedin: "https://linkedin.com/in/rafaeljbgomes",
   github: "https://github.com/rafaeljbgomes",
 };
