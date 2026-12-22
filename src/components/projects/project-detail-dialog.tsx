@@ -1,42 +1,77 @@
 "use client";
 
-import { ArrowUpRight, Github, X } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
+import { X } from "lucide-react";
 
-import { ProjectDetails } from "@/components/projects/project-details";
-import { ProjectMediaGallery } from "@/components/projects/project-media-gallery";
-import { ProjectStatusPill } from "@/components/projects/project-status-pill";
-import { Button } from "@/components/ui/button";
+import { ProjectFigure } from "@/components/projects/project-figure";
+import { focusClassName, linkClassName } from "@/components/projects/project-styles";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { Project } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
+const rowClassName = "grid gap-y-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-x-12";
+const bodyClassName = "max-w-[62ch] text-pretty text-[1.0625rem] leading-[1.6875rem]";
 
-export function ProjectDetailDialog({ project, projectIndex, projectCount, open, onOpenChange }: { project: Project; projectIndex: number; projectCount: number; open: boolean; onOpenChange: (open: boolean) => void }) {
-  const shouldReduceMotion = useReducedMotion();
+export function ProjectDetailDialog({ project, open, onOpenChange }: { project: Project; open: boolean; onOpenChange: (open: boolean) => void }) {
+  const { card } = project;
+  const [leadMedia, ...otherMedia] = project.media;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent showCloseButton={false} overlayClassName="bg-black/70 backdrop-blur-xl" className="max-h-[calc(100vh-1.25rem)] w-[min(1520px,calc(100vw-1.25rem))] overflow-y-auto rounded-[2.5rem] border border-porcelain/10 bg-graphite-ink p-5 text-porcelain shadow-[0_44px_140px_rgba(0,0,0,0.62)] sm:max-w-[min(1520px,calc(100vw-1.25rem))] md:p-8">
-        <motion.div key={project.id} initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.36, ease }} className="flex flex-col gap-7">
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div className="max-w-5xl">
-              <p className="font-technical text-sm uppercase tracking-[0.14em] text-porcelain/56">Project <span className="text-glacier">{String(projectIndex + 1).padStart(2, "0")}</span> / {String(projectCount).padStart(2, "0")}</p>
-              <DialogTitle className="mt-5 text-balance text-4xl font-bold leading-[0.98] text-porcelain md:text-6xl">{project.title}</DialogTitle>
-              <DialogDescription className="mt-4 max-w-4xl text-lg leading-8 text-porcelain/62">{project.summary}</DialogDescription>
+      <DialogContent
+        showCloseButton={false}
+        overlayClassName="bg-black/70"
+        className="block h-dvh max-w-none overflow-y-auto overscroll-contain rounded-none border-0 bg-graphite-card-soft p-0 text-porcelain sm:max-w-none lg:h-auto lg:max-h-[calc(100dvh-3rem)] lg:max-w-[70rem] lg:rounded-[0.75rem] lg:border lg:border-porcelain/15"
+      >
+        <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-porcelain/15 bg-graphite-card-soft py-3 pl-5 pr-3 md:pl-8 lg:py-4 lg:pl-12 lg:pr-8">
+          <DialogTitle className="text-balance text-[1.375rem] font-semibold leading-7 tracking-[-0.015em] lg:text-[1.75rem] lg:leading-9">{card.title}</DialogTitle>
+          <DialogClose className={cn("grid size-11 shrink-0 place-items-center transition-colors duration-150 hover:bg-porcelain/10", focusClassName, "rounded-full focus-visible:outline-offset-0")} aria-label="Close project details">
+            <X className="size-5" />
+          </DialogClose>
+        </header>
+
+        <div className="px-5 pb-16 pt-7 md:px-8 lg:px-12 lg:pb-20 lg:pt-12">
+          <div className={rowClassName}>
+            <div className="text-[1.0625rem] leading-[1.6875rem] text-muted-graphite">
+              <p>{project.role}</p>
+              <p>{card.context ?? project.year}</p>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
-              <ProjectStatusPill status={project.status} />
-              {project.githubUrl && <Button asChild variant="outline" className="glass-control h-12 rounded-full border-porcelain/12 px-5 text-porcelain hover:bg-porcelain/12 hover:text-porcelain"><a href={project.githubUrl} target="_blank" rel="noreferrer"><Github data-icon="inline-start" />View on GitHub<ArrowUpRight data-icon="inline-end" /></a></Button>}
-              <DialogClose asChild><button type="button" className="glass-control grid size-12 place-items-center rounded-full text-porcelain transition-colors hover:bg-porcelain/12" aria-label="Close project details"><X className="size-5" /></button></DialogClose>
+            <div>
+              <DialogDescription className="max-w-[56ch] text-pretty text-[1.1875rem] leading-[1.8125rem] text-porcelain lg:text-[1.375rem] lg:leading-[2.0625rem]">{card.lead}</DialogDescription>
+              <p className={cn(bodyClassName, "mt-4 text-muted-graphite")}>Built with {project.stack.join(", ")}.</p>
+              {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" className={cn("mt-3 inline-flex min-h-11 items-center text-[1.0625rem] font-medium", linkClassName, focusClassName)}>Code on GitHub</a>}
             </div>
           </div>
-          <div className="grid gap-6 xl:grid-cols-[1.12fr_0.78fr]">
-            <ProjectMediaGallery project={project} />
-            <ProjectDetails project={project} />
+
+          {leadMedia && <div className="mt-8 lg:mt-12"><ProjectFigure media={leadMedia} /></div>}
+
+          <div className="mt-10 lg:mt-16">
+            <DetailRow title="The problem"><p>{project.problem}</p></DetailRow>
+            <DetailRow title="What I did"><p>{project.contribution}</p></DetailRow>
+            <DetailRow title="Technical decisions">
+              <ul className="space-y-4">
+                {project.decisions.map((decision) => <li key={decision}>{decision}</li>)}
+              </ul>
+            </DetailRow>
+            <DetailRow title="The result"><p>{project.outcome}</p></DetailRow>
           </div>
-        </motion.div>
+
+          {otherMedia.length > 0 && (
+            <div className="mt-10 flex flex-col gap-12 lg:mt-16 lg:gap-16">
+              {otherMedia.map((media) => <ProjectFigure key={media.src} media={media} />)}
+            </div>
+          )}
+        </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function DetailRow({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className={cn(rowClassName, "border-t border-porcelain/15 py-7 last:pb-0 lg:py-8")}>
+      <h3 className="text-xl font-medium leading-7">{title}</h3>
+      <div className={bodyClassName}>{children}</div>
+    </section>
   );
 }

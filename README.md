@@ -1,6 +1,6 @@
 # Rafael Gomes Portfolio
 
-A Next.js portfolio for a junior backend and DevOps engineer. The site follows a light-first, calm systems direction: concise recruiter-facing content on the page, with fuller project context available through an accessible detail dialog.
+A Next.js portfolio for a junior backend engineer. The design is calm and monochrome (see `DESIGN.md`): concise recruiter-facing content on the page, with fuller project context available through an accessible detail dialog.
 
 ## Development
 
@@ -18,11 +18,11 @@ Open [http://localhost:3000](http://localhost:3000) while the development server
 ## Structure
 
 - `src/app`: App Router layout, metadata, global styles, and the home page.
-- `src/components/sections`: server-rendered page sections and their visual shells.
-- `src/components/projects`: the interactive project carousel, cards, media gallery, detail dialog, and fullscreen dialog.
+- `src/components/sections`: server-rendered page sections.
+- `src/components/projects`: the project showcase, detail dialog, and media figures.
 - `src/lib/data.ts`: portfolio content; keep project media, copy, and URLs centralized here.
 
-The page shell remains server-rendered. Only the project carousel and dialog tree are client components because they need state, scroll observation, animation preferences, and focus-managed dialogs.
+The page shell remains server-rendered. Only the project showcase and dialog tree are client components because they need state and focus management.
 
 ## Metadata and Vercel deployment
 
@@ -44,4 +44,4 @@ Project media is currently configured in `src/lib/data.ts`. Remote images must b
 
 ## Manual QA
 
-Before release, check the carousel on desktop and narrow mobile widths, keyboard navigation, dialog focus return, Escape/backdrop closing, fullscreen media, reduced-motion preferences, and external links.
+Before release, check the projects section on desktop and narrow mobile widths, keyboard navigation, dialog focus return, Escape/backdrop closing, video playback, full-size image links, reduced-motion preferences, and external links.

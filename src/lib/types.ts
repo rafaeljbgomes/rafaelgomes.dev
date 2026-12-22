@@ -1,31 +1,38 @@
-export interface Skill {
-  name: string;
-  category: "languages" | "backend" | "frontend" | "architecture" | "devops" | "security" | "quality";
-}
-
-export interface FocusArea {
-  title: string;
-  eyebrow: string;
-  description: string;
-  proof: string[];
+export interface SkillGroup {
+  label: string;
   tools: string[];
 }
 
 export interface ProjectMedia {
-  type: "image" | "video";
+  kind: "screenshot" | "diagram" | "video";
   src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
   poster?: string;
-  alt?: string;
-  caption?: string;
+}
+
+export interface ProjectProof {
+  label: string;
+  call: string;
+  key: string;
+  value: string;
+  explanation: string;
+}
+
+export interface ProjectCardContent {
+  title: string;
+  lead: string;
+  stack: string;
+  context?: string;
+  image?: { src: string; alt: string; width: number; height: number };
+  proof?: ProjectProof[];
 }
 
 export interface Project {
   id: string;
-  title: string;
-  summary: string;
-  focus: string;
   role: string;
-  status: "research" | "completed" | "in-progress";
   year?: string;
   stack: string[];
   problem: string;
@@ -34,49 +41,28 @@ export interface Project {
   outcome: string;
   media: ProjectMedia[];
   githubUrl?: string;
-  accent: string;
+  featured?: boolean;
+  card: ProjectCardContent;
 }
 
-export interface Experience {
-  id: string;
-  role: string;
-  company: string;
+export interface BackgroundItem {
+  title: string;
+  organization: string;
   period: string;
-  location: string;
-  description: string;
-  highlights: string[];
-  technologies?: string[];
-}
-
-export interface Education {
-  id: string;
-  degree: string;
-  field: string;
-  institution: string;
-  period: string;
-  status: "completed" | "in-progress";
-  note?: string;
+  note: string;
 }
 
 export interface ContactInfo {
+  headline: string;
+  details: string;
   email: string;
-  location: string;
-  linkedin?: string;
-  github?: string;
-  twitter?: string;
+  linkedin: string;
+  github: string;
 }
 
 export interface PersonalInfo {
   name: string;
   title: string;
-  subtitle: string;
   description: string;
-  location: string;
-  availability: string;
-}
-
-export interface ProfileHighlight {
-  value: string;
-  label: string;
-  detail: string;
+  goal: string;
 }
